@@ -75,8 +75,19 @@ Each of these cost real time. Do not rediscover them.
 - **The mobile header has 73px for the wordmark** at 375px, but the full name
   needs 133px. Hence the mono `mhshakouri` handle below `sm`, and Home hidden
   there since the wordmark already links home.
-- **Secrets** go in via `wrangler secret put` (e.g. RESEND_API_KEY), never
-  committed vars. Local workerd preview reads `.env.local` at build time.
+- **Secrets** go in via `wrangler secret put`, never committed vars. Local
+  workerd preview reads `.env.local` at build time.
+- **Contact mail has no API key.** It goes through the Cloudflare Email Service
+  `EMAIL` binding, so the binding is the credential. Two things break it
+  silently: the domain falling out of Email Sending (`E_SENDER_NOT_VERIFIED`),
+  and `CONTACT_FROM_EMAIL` drifting from `allowed_sender_addresses` in
+  `wrangler.jsonc`. The `to` address must stay a **verified destination address**
+  in the Cloudflare account; that exemption is what makes sending free on the
+  Workers Free plan. Mailing anyone other than Hossein needs Workers Paid.
+- **`wrangler types` output is not committed.** It emits ~550 KB of Workers
+  runtime globals that collide with the DOM lib this Next app is typed against.
+  `env.d.ts` hand-declares the one binding used; regenerate and diff if the
+  `send()` signature changes.
 
 ## Related projects
 
