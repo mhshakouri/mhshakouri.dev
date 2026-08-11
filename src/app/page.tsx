@@ -87,7 +87,7 @@ export default function HomePage() {
           <p>
             I value clean code, clear communication across teams, and quietly
             getting things done. Based in {site.location}, open to relocation,
-            remote, and B2B contract work.
+            remote, and Contract/B2B.
           </p>
         </div>
         <ul className="mt-6 flex max-w-xl flex-wrap gap-2">

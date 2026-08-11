@@ -35,7 +35,7 @@ export const resume = {
   role: "Frontend Team Lead",
   roleDetail: "Senior Frontend Engineer",
   location: "Istanbul, Türkiye",
-  relocation: "Open to relocation, remote, and B2B contract",
+  relocation: "Open to relocation, remote, and Contract/B2B",
   summary:
     "Frontend Team Lead and Senior Software Engineer with 15+ years of experience building scalable, responsive, high-performance web applications. Expert-level hands-on experience with Vue.js, Nuxt.js, TypeScript, and JavaScript, with strong production experience in React and Next.js. Experienced in frontend architecture, technical leadership, team mentoring, cross-functional collaboration, reusable component and design-system development, performance optimization, REST API integration, code review, testing, and CI/CD. I have led and mentored engineers from junior through senior level, including apprentices and interns, while remaining deeply hands-on with production code.",
   /* Groups and order follow the paper resume, which is written to be scanned
