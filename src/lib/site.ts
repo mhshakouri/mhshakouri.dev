@@ -3,13 +3,15 @@ export const site = {
   /* Compact brand for narrow viewports; matches the domain and his handles. */
   handle: "mhshakouri",
   fullName: "Mohammad Hossein Shakouri",
-  /* Title leads with the role recruiters search for; the practice is the
-     differentiator, not the headline. */
-  role: "Senior Front-End Engineer",
-  roleDetail: "AI-Native Practice",
+  /* Both titles, in the resume's own order and spelling ("Frontend", not
+     "Front-End"). The dual title is deliberate: it matches the resume and
+     LinkedIn word for word, so a recruiter comparing the three sees one
+     person. Change all three together or none. */
+  role: "Frontend Team Lead",
+  roleDetail: "Senior Frontend Engineer",
   url: "https://mhshakouri.dev",
   description:
-    "Personal website of Hossein Shakouri, senior front-end engineer with 15+ years shipping production web systems, now building AI-first. Writing on spec-driven development, AI-first delivery, and the web.",
+    "Personal website of Hossein Shakouri, frontend team lead and senior frontend engineer in Istanbul, with 15+ years shipping Vue, Nuxt, React, and Next.js at scale. Writing on architecture, performance, and AI-first delivery.",
   github: "https://github.com/mhshakouri",
   /* This site's own source, linked from the footer next to "Built AI-first". */
   repo: "https://github.com/mhshakouri/mhshakouri.dev",

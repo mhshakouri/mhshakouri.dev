@@ -7,7 +7,9 @@ This version has breaking changes - APIs, conventions, and file structure may al
 
 # mhshakouri.dev
 
-Personal website of Hossein Shakouri (senior frontend/software engineer).
+Personal website of Hossein Shakouri (frontend team lead / senior frontend
+engineer). Titles and summary copy mirror the paper resume; see the positioning
+note in `docs/PLAN.md` before changing any of them.
 Live at https://mhshakouri.dev. Full plan and milestones: see `docs/PLAN.md`.
 
 CI: GitHub Actions (`.github/workflows/ci.yml`) runs build, lint, typecheck,

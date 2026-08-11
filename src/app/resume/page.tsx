@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: `Resume of ${resume.name}, ${resume.role.toLowerCase()} with an AI-native practice.`,
+  description: `Resume of ${resume.name}, ${resume.role.toLowerCase()} and ${resume.roleDetail.toLowerCase()} with 15+ years in Vue, Nuxt, React, and Next.js.`,
 };
 
 function Section({
@@ -86,8 +86,22 @@ export default function ResumePage() {
         </p>
       </Section>
 
-      {/* Experience before the AI sections: 15 years of front-end delivery is
-          the qualifier, the AI-native practice is the differentiator. */}
+      {/* Skills before experience, as on the paper resume. Experience runs to
+          four roles and twenty-odd bullets, so the stack has to be readable
+          before that wall rather than after it. */}
+      <Section title="Core skills">
+        <dl className="space-y-2 text-sm">
+          {resume.skills.map((group) => (
+            <div key={group.category}>
+              <dt className="inline font-medium">{group.category}: </dt>
+              <dd className="text-muted-foreground inline">
+                {group.items.join(", ")}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
       <Section title="Experience">
         <div className="space-y-8 print:space-y-5">
           {resume.experience.map((job) => (
@@ -112,18 +126,7 @@ export default function ResumePage() {
         </div>
       </Section>
 
-      <Section title="AI-native engineering practice">
-        <dl className="space-y-3">
-          {resume.practice.map((item) => (
-            <div key={item.label} className="text-sm leading-relaxed">
-              <dt className="inline font-medium">{item.label}: </dt>
-              <dd className="text-muted-foreground inline">{item.body}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-
-      <Section title="Selected AI-built projects">
+      <Section title="Selected AI-built project">
         <div className="space-y-6 print:space-y-4">
           {resume.projects.map((project) => (
             <article key={project.name}>
@@ -142,19 +145,6 @@ export default function ResumePage() {
             </article>
           ))}
         </div>
-      </Section>
-
-      <Section title="Core skills">
-        <dl className="space-y-2 text-sm">
-          {resume.skills.map((group) => (
-            <div key={group.category}>
-              <dt className="inline font-medium">{group.category}: </dt>
-              <dd className="text-muted-foreground inline">
-                {group.items.join(", ")}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </Section>
 
       <Section title="Education">

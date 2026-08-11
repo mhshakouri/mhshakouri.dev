@@ -1,14 +1,12 @@
-/* Web version of the resume. Curated from the source PDF (git-ignored at the
-   repo root) - deliberately excludes phone number and work-authorization note. */
+/* Web version of the resume. Mirrors the source markdown/PDF (git-ignored at
+   the repo root) - deliberately excludes the phone number, which stays on the
+   PDF where distribution is controlled. Wording tracks the paper version so a
+   recruiter reading both sees the same claims; when the PDF changes, this
+   changes with it. */
 
 export type SkillGroup = {
   category: string;
   items: string[];
-};
-
-export type Practice = {
-  label: string;
-  body: string;
 };
 
 export type Project = {
@@ -34,144 +32,103 @@ export type Education = {
 
 export const resume = {
   name: "Mohammad Hossein Shakouri",
-  role: "Senior Front-End Engineer",
-  roleDetail: "AI-Native Practice",
+  role: "Frontend Team Lead",
+  roleDetail: "Senior Frontend Engineer",
   location: "Istanbul, Türkiye",
-  relocation: "Open to relocation and remote",
+  relocation: "Open to relocation, remote, and Contract/B2B",
   summary:
-    "Front-end engineer with 15+ years shipping production web systems: large-scale Vue/Nuxt and React/Next.js applications in TypeScript, built for performance, accessibility, and scale at Iran's leading vehicle marketplace, plus payment interfaces for a live fintech platform. Comfortable across backend, APIs, databases, and deployment when it helps the product ship. I now work AI-first: coding agents are my primary development interface, and I own the specs, the architecture, and the review. I introduced and ran the first spec-driven AI development framework at my company. I ship, then iterate.",
-  practice: [
-    {
-      label: "Spec-driven development",
-      body: "Designed and ran a spec-to-implementation framework at Bama.ir, the first at the company, working inside it daily. Architecture documents, decision records, and milestones drive the build; the AI implements against them.",
-    },
-    {
-      label: "Review and guardrails",
-      body: "I use AI to review AI-generated output, and treat validation, tests, and explicit constraints as part of the prompt surface rather than an afterthought.",
-    },
-    {
-      label: "Proven in production, not just side projects",
-      body: "Built payment interfaces and flows for a live fintech platform AI-first, where correctness and reliability were not optional.",
-    },
-  ] satisfies Practice[],
-  projects: [
-    {
-      name: "Steel Industry Platform",
-      status: "in progress, built AI-first",
-      highlights: [
-        "Custom multilingual platform with a bespoke price-management engine: multiple price sources per product, dated price history, and trend charts, plus a lead-capture CRM.",
-        "Developed spec-first: architecture document, nine architecture decision records, a milestone roadmap, and an operations runbook drive the AI implementation.",
-        "Self-hosted, containerized, with a custom CMS admin component for dynamic per-product pricing schemas.",
-      ],
-      stack: [
-        "Next.js",
-        "Payload CMS",
-        "TypeScript",
-        "MongoDB",
-        "Docker",
-        "Caddy",
-        "Claude Code",
-      ],
-    },
-    {
-      name: "Arrowword Co-op",
-      status: "live, arrowword.mhshakouri.dev",
-      highlights: [
-        "Public real-time app: several people solve a Persian crossword together on separate devices, from a photo or from an AI-generated puzzle, with push-to-talk voice. Bilingual Persian and English, no accounts, no OCR.",
-        "Built AI-first against a written spec: 17 decision records, 18 server-enforced invariants, 368 automated checks. One Durable Object per session serializes every write, so conflict handling costs nothing, and sessions expire themselves through alarms.",
-        "Platform limits drove the architecture. Workers allows 10ms of CPU per request, so crossword packing runs in the browser and the server validates the result; voice rides the puzzle's own WebSocket because mainstream calling apps are unreachable on the network it was built for, confirmed by a clip sent from a phone in Iran.",
-      ],
-      stack: [
-        "TypeScript",
-        "Cloudflare Workers",
-        "Durable Objects",
-        "R2",
-        "Workers AI",
-        "Preact",
-        "Vite",
-        "WebSockets",
-        "AudioWorklet",
-      ],
-    },
-  ] satisfies Project[],
-  /* Frontend leads: recruiters scan this list for the requisition's keywords.
-     PHP and C# are deliberately absent; they remain visible in the experience
-     stack lines, which is context rather than a capability being sold. */
+    "Frontend Team Lead and Senior Software Engineer with 15+ years of experience building scalable, responsive, high-performance web applications. Expert-level hands-on experience with Vue.js, Nuxt.js, TypeScript, and JavaScript, with strong production experience in React and Next.js. Experienced in frontend architecture, technical leadership, team mentoring, cross-functional collaboration, reusable component and design-system development, performance optimization, REST API integration, code review, testing, and CI/CD. I have led and mentored engineers from junior through senior level, including apprentices and interns, while remaining deeply hands-on with production code.",
+  /* Groups and order follow the paper resume, which is written to be scanned
+     against a job description. */
   skills: [
     {
       category: "Frontend",
       items: [
-        "Vue.js",
-        "Nuxt.js",
+        "Vue.js (Vue 2/3)",
+        "Nuxt.js (Nuxt 2/3/4)",
         "React",
         "Next.js",
+        "JavaScript ES6+",
+        "TypeScript",
+        "HTML5",
+        "CSS3",
+        "Responsive web development",
+        "Cross-browser development",
+        "SSR and SSG",
+      ],
+    },
+    {
+      category: "Vue ecosystem and state management",
+      items: [
         "Pinia",
         "Vuex",
+        "Composition API",
         "Redux Toolkit",
-        "Zustand",
-        "TanStack Query",
-        "Tailwind CSS",
+        "State management",
+        "Reusable components",
+      ],
+    },
+    {
+      category: "Architecture and UI engineering",
+      items: [
+        "Frontend architecture",
+        "Component libraries",
         "Design systems",
-        "SSR and SSG",
-        "Accessibility",
-        "Performance",
+        "Responsive UI",
+        "Cross-device development",
+        "Performance optimization",
+        "Rendering and hydration optimization",
+        "Technical SEO",
+        "Accessibility and WCAG",
       ],
     },
     {
-      category: "Languages",
-      items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Python"],
-    },
-    {
-      category: "AI Development",
+      category: "APIs and integration",
       items: [
-        "Claude Code",
-        "Cursor",
-        "Agentic workflows",
-        "Spec-driven workflows",
-        "AI-assisted refactoring and review",
-        "Prompt and context design",
-      ],
-    },
-    {
-      category: "Backend and APIs",
-      items: [
+        "REST APIs",
+        "Asynchronous programming",
+        "Authentication",
+        "Third-party integrations",
+        "JSON schemas",
         "Node.js",
-        "NestJS",
-        "Express.js",
-        "Payload CMS",
-        "REST",
-        "GraphQL",
-        "Authentication and authorization",
-        "Real-time and event-driven systems",
+        "Express",
       ],
     },
     {
-      category: "Data and Infrastructure",
+      category: "Testing and quality",
       items: [
-        "PostgreSQL",
-        "MySQL",
-        "MongoDB",
-        "Redis",
-        "Schema design",
-        "Query optimization",
+        "Jest",
+        "Unit testing",
+        "Integration testing",
+        "Code review",
+        "Coding standards",
+        "Debugging",
+      ],
+    },
+    {
+      category: "Engineering and delivery",
+      items: [
+        "Git",
+        "GitHub Actions",
+        "CI/CD",
         "Docker",
         "Traefik",
-        "Caddy",
         "Linux",
-        "CI/CD",
-        "GitHub Actions",
+        "Agile development",
+        "Technical leadership",
+        "Team mentoring",
+        "Cross-functional collaboration",
       ],
     },
     {
-      category: "Practice",
+      category: "Data and infrastructure",
       items: [
-        "Spec-driven development",
-        "Code review",
-        "Technical leadership",
-        "A/B testing",
-        "Analytics",
-        "Technical SEO",
-        "Agile",
+        "MySQL",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "WebSockets",
+        "Containerized deployments",
       ],
     },
   ] satisfies SkillGroup[],
@@ -181,10 +138,15 @@ export const resume = {
       company: "Tanincard.ir",
       period: "Jan 2023 - Jun 2026",
       highlights: [
-        "Owned technical strategy and delivery for a fintech platform: customer site plus client, provider, and admin panels in Next.js and React, with a provider map and QR and OTP payment flows.",
-        "Built the front-end payment interfaces and flows AI-first, using AI coding agents as the primary development interface on production code handling real transactions.",
-        "Ran infrastructure end to end: CI/CD with GitHub Actions, containerized deployment with Docker and Traefik, and real-time backup and recovery, keeping the platform available through nationwide network disruption.",
-        "Hired and led the development team, and architected end-to-end flows with the backend engineers.",
+        "Directed frontend technical strategy and delivery for a fintech platform built with Next.js, React, and TypeScript, including customer-facing applications, provider dashboards, and administrative panels.",
+        "Led frontend architecture decisions and worked closely with backend engineers to design and deliver end-to-end financial transaction flows, including QR, OTP, barcode, and payment-verification systems.",
+        "Hired, led, and mentored developers across different experience levels, providing technical direction, code review, pairing, architectural guidance, and day-to-day engineering support.",
+        "Collaborated cross-functionally with product, backend, infrastructure, and business stakeholders to break down complex requirements and make technical decisions.",
+        "Developed responsive, cross-browser and cross-device interfaces for customer and operator-facing applications.",
+        "Integrated REST APIs, third-party services, asynchronous payment flows, and external provider systems.",
+        "Established and maintained CI/CD pipelines with GitHub Actions and containerized production deployments using Docker and Traefik.",
+        "Managed production infrastructure and deployment workflows, maintaining reliability and minimizing service disruption for financial transaction systems.",
+        "Maintained high engineering standards through code reviews, debugging, architecture discussions, and continuous improvement.",
       ],
       stack: [
         "Next.js",
@@ -201,13 +163,20 @@ export const resume = {
       ],
     },
     {
-      title: "Software Engineer",
+      title: "Senior Frontend Engineer",
       company: "Bama.ir",
       period: "Aug 2020 - Mar 2026",
       highlights: [
-        "Introduced and ran a spec-driven AI development framework, the first at the company, and used it for most day-to-day delivery.",
-        "Architected large-scale responsive front-end systems in Nuxt.js, Vue.js, and TypeScript for Iran's leading vehicle marketplace; migrated legacy stacks to TypeScript and improved site performance by around 25%.",
-        "Built listing and detail pages with complex filtering at scale, type-safe REST APIs, auth flows, A/B testing, and analytics; led code reviews that cut production issues by around 30%.",
+        "Architected and developed large-scale, responsive web applications using Vue.js, Nuxt.js, and TypeScript for a leading vehicle marketplace, with extensive cross-browser and cross-device development.",
+        "Owned frontend architecture and technical implementation across complex listing, detail, filtering, authentication, analytics, and A/B testing experiences.",
+        "Migrated legacy frontend systems to TypeScript and improved application performance by approximately 25% through architectural and implementation-level optimization.",
+        "Designed and implemented reusable component libraries and design-system foundations, establishing consistent UI patterns across the product.",
+        "Integrated and maintained type-safe REST APIs, asynchronous application flows, authentication systems, and third-party services.",
+        "Led rigorous code reviews, established coding standards, and improved production quality, reducing production issues by approximately 30%.",
+        "Mentored frontend engineers across junior, mid-level, and senior levels, including onboarding and mentoring apprentices and interns.",
+        "Worked with an existing remote development team in India to transition technical ownership of the frontend, taking responsibility for architecture, development practices, and ongoing delivery.",
+        "Developed and maintained Jest-based tests for custom frontend middleware, including redirect and middleware behavior.",
+        "Introduced and ran a spec-driven AI development framework to improve engineering consistency and delivery.",
       ],
       stack: [
         "Vue.js",
@@ -243,7 +212,7 @@ export const resume = {
     {
       title: "Freelance Full-Stack Engineer and Consultant",
       company: "Independent",
-      period: "2011 - 2022",
+      period: "2008 - 2018",
       highlights: [
         "Delivered full-stack products across fintech, e-commerce, e-health, and SaaS, including multiple online shops built end to end with checkout and payment integration.",
         "Built SSR applications with reusable component libraries, APIs, CI/CD, and containerized deployment; co-founded and led engineering at Amaspad.",
@@ -260,16 +229,37 @@ export const resume = {
       ],
     },
   ] satisfies Experience[],
+  /* One project, deliberately. It is live, open source, and written up at
+     /projects/arrowword, so every claim here is checkable in one click. */
+  projects: [
+    {
+      name: "Arrowword Co-op",
+      status: "live, arrowword.mhshakouri.dev",
+      highlights: [
+        "Public real-time app: several people solve a crossword puzzle together on separate devices, from a photo or from an AI-generated puzzle, with push-to-talk voice. Bilingual Persian and English, no accounts, no OCR.",
+        "Built AI-first against a written spec: 17 decision records, 18 server-enforced invariants, 368 automated checks. One Durable Object per session serializes every write, so conflict handling costs nothing, and sessions expire themselves through alarms.",
+        "Platform limits drove the architecture. Workers allows 10ms of CPU per request, so crossword packing runs in the browser and the server validates the result; voice rides the puzzle's own WebSocket because mainstream calling apps are unreachable on the network it was built for, confirmed by a clip sent from a phone.",
+        "Ships an LLM feature in production at /generate: type a theme and a model writes the puzzle, which a server-side validator checks against the grid before anything is stored.",
+      ],
+      stack: [
+        "TypeScript",
+        "Cloudflare Workers",
+        "Durable Objects",
+        "R2",
+        "Workers AI",
+        "Preact",
+        "Vite",
+        "WebSockets",
+        "AudioWorklet",
+      ],
+    },
+  ] satisfies Project[],
   education: [
     {
       degree: "BSc, Computer Science",
-      school: "Applied Science University of Iran, Tehran",
+      school: "Applied Science University, Tehran",
       year: "2018",
     },
   ] satisfies Education[],
-  languages: [
-    "Persian (native)",
-    "English (fluent)",
-    "Italian, French, Dutch (basic)",
-  ],
+  languages: ["Persian (native)", "English (fluent)", "German (basic)"],
 } as const;
