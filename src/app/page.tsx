@@ -3,14 +3,14 @@ import { Container } from "@/components/ui/Container";
 import { site } from "@/lib/site";
 
 const highlights = [
-  "TypeScript",
   "Vue / Nuxt",
   "React / Next.js",
+  "TypeScript",
+  "Frontend architecture",
+  "Design systems",
   "Performance",
   "Accessibility",
-  "Design systems",
-  "Claude Code",
-  "Spec-driven development",
+  "Technical leadership",
 ];
 
 export default function HomePage() {
@@ -23,10 +23,10 @@ export default function HomePage() {
         Hi, I&apos;m Hossein.
       </h1>
       <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-relaxed">
-        Front-end engineer with 15+ years shipping production web systems in
-        Vue, Nuxt, React, and Next.js. I now work AI-first: coding agents are my
-        primary development interface, and I own the specs, the architecture,
-        and the review.
+        Frontend engineer with 15+ years shipping production web systems.
+        Deepest in Vue and Nuxt, with strong production React and Next.js, plus
+        the architecture, performance, and mentoring work around them. I lead
+        teams and stay hands-on in the code.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
@@ -72,9 +72,22 @@ export default function HomePage() {
             everything in between.
           </p>
           <p>
+            I build AI-first now: coding agents are my primary development
+            interface, and I own the specs, the architecture, and the review. I
+            introduced the first spec-driven AI development framework at Bama.
+            This site and{" "}
+            <Link
+              href="/projects/arrowword"
+              className="hover:text-accent underline underline-offset-4 transition-colors"
+            >
+              Arrowword Co-op
+            </Link>{" "}
+            were both built that way, and both are open source.
+          </p>
+          <p>
             I value clean code, clear communication across teams, and quietly
-            getting things done. Based in {site.location}, open to relocation
-            and remote.
+            getting things done. Based in {site.location}, open to relocation,
+            remote, and B2B contract work.
           </p>
         </div>
         <ul className="mt-6 flex max-w-xl flex-wrap gap-2">

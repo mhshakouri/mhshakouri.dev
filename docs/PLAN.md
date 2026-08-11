@@ -143,10 +143,15 @@ are not mistaken for accidents:
   never served. One fig number per post.
 - **Drafts visible in dev only.** `publishedPosts` filters on `NODE_ENV`, so
   drafts render in `next dev` with a badge and can never reach a build.
-- **AI-native repositioning** (2026-07-30): the resume, home copy, and page
-  titles moved to "Senior Front-End Engineer, AI-Native Practice". The title
-  leads with the role recruiters search for; the practice is the differentiator.
-  Front-end depth is the qualifier and comes first on the page.
+- **Positioning follows the paper resume, never the other way round.** It moved
+  twice. On 2026-07-30 to "Senior Front-End Engineer, AI-Native Practice"; on
+  2026-08-11 to **"Frontend Team Lead / Senior Frontend Engineer"**, matching the
+  rewritten resume and LinkedIn word for word, because a recruiter comparing the
+  three has to see one person. The standalone AI-native practice section left
+  `/resume` in that move: the spec-driven framework is one Bama bullet now, and
+  AI shows up as evidence (the arrowword project, the blog, "Built AI-first" in
+  the footer) rather than as a headline claim. Source of truth is the git-ignored
+  resume at the repo root; `src/data/resume.ts` mirrors it and lags it.
 - **Two published posts** plus one draft. The published ones are written in
   Hossein's voice and are his to edit.
 
