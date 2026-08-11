@@ -34,7 +34,7 @@ mhshakouri/
 │   │   ├── (site)/            # home, about, uses, resume, contact
 │   │   ├── blog/[slug]/
 │   │   ├── projects/[slug]/
-│   │   └── api/contact/       # route handler → Resend email
+│   │   └── api/contact/       # route handler → Cloudflare Email Service
 │   ├── components/            # ui/ (primitives) + site/ (nav, footer…)
 │   ├── lib/                   # utilities, seo helpers
 │   └── styles/                # tailwind theme / design tokens
@@ -111,7 +111,7 @@ and each project carries its own CI.
 
 ### M6 - Contact form [DONE, verified with a real email]
 
-- Route handler `POST /api/contact` → send email via **Resend** (free tier); honeypot + basic rate limiting
+- Route handler `POST /api/contact` → send email via the **Cloudflare Email Service** `EMAIL` binding, no API key (migrated off Resend 2026-08-11); honeypot + basic rate limiting
 - This is why we deploy with OpenNext rather than static export
 
 ### M7 - Deploy & domain [DONE, Lighthouse 98/100/100/100]

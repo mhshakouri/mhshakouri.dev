@@ -1,3 +1,4 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { z } from "zod";
 import { site } from "@/lib/site";
 
@@ -47,34 +48,36 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not set - contact form is disabled");
+  const { env } = await getCloudflareContext({ async: true });
+  const mailer = env.EMAIL;
+  if (!mailer) {
+    console.error("EMAIL binding is missing - contact form is disabled");
     return Response.json(
       { error: "The contact form is not available right now." },
       { status: 503 },
     );
   }
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      /* `||` not `??`: .env templates ship these as empty strings, which
-         must fall through to the defaults. */
-      from: process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev",
+  try {
+    /* `||` not `??`: .env templates ship these as empty strings, which
+       must fall through to the defaults. */
+    await mailer.send({
+      from: {
+        email: process.env.CONTACT_FROM_EMAIL || "contact@mhshakouri.dev",
+        name: "mhshakouri.dev",
+      },
+      /* Always an address I own, which is what keeps this free: sends to a
+         verified destination in the account are exempt from quota and daily
+         limits on every plan. Mailing the visitor would need Workers Paid. */
       to: process.env.CONTACT_TO_EMAIL || site.email,
-      reply_to: email,
+      replyTo: email,
       subject: `mhshakouri.dev contact: ${name}`,
       text: `From: ${name} <${email}>\n\n${message}`,
-    }),
-  });
-
-  if (!response.ok) {
-    console.error("Resend error:", response.status, await response.text());
+    });
+  } catch (error) {
+    /* The binding throws with a machine-readable `.code`, e.g.
+       E_SENDER_NOT_VERIFIED if the domain fell out of Email Sending. */
+    console.error("Email Service send failed:", error);
     return Response.json(
       { error: "Sending failed. Please try again or email me directly." },
       { status: 502 },

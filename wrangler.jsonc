@@ -12,6 +12,17 @@
   // deploy will then attach the domain automatically. Add a dashboard redirect
   // rule for www to apex (Rules, then Redirect Rules).
   // "routes": [{ "pattern": "mhshakouri.dev", "custom_domain": true }],
+  // Outbound mail for /api/contact. No API key: the binding IS the credential,
+  // which is why RESEND_API_KEY is gone. `allowed_sender_addresses` pins the
+  // From so a bug cannot send as any other address on the domain.
+  // Requires the domain onboarded to Email Sending, otherwise every send
+  // throws E_SENDER_NOT_VERIFIED.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["contact@mhshakouri.dev"],
+    },
+  ],
   "observability": {
     "enabled": true,
   },

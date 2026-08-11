@@ -39,7 +39,9 @@ back.
 Standing items:
 
 - Cloudflare dashboard changes: build commands, custom domains, cache purge.
-- Secrets: `npx wrangler secret put RESEND_API_KEY`. Never a committed var.
+- Secrets: `npx wrangler secret put <NAME>`. Never a committed var.
+- Email Service onboarding: adding a domain to Email Sending or Email Routing,
+  and verifying a destination address. Dashboard only, and mail stops without it.
 - Anything that spends money or changes DNS.
 - Publishing judgment: flipping a post from `draft: true` to `false`.
 
